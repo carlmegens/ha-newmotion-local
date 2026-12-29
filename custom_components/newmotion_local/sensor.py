@@ -110,6 +110,11 @@ SENSORS: tuple[NewMotionSensorDescription, ...] = (
         value_fn=lambda d: d.state.session_start,
     ),
     NewMotionSensorDescription(
+        key="charge_card",
+        translation_key="charge_card",
+        value_fn=lambda d: d.state.token_suffix,
+    ),
+    NewMotionSensorDescription(
         key="energy_total",
         translation_key="energy_total",
         device_class=SensorDeviceClass.ENERGY,

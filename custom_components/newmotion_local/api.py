@@ -79,6 +79,11 @@ def _ms_to_datetime(value: Any) -> datetime | None:
     return datetime.fromtimestamp(value / 1000, tz=UTC)
 
 
+def _token_suffix(code: Any) -> str | None:
+    """Return the last 4 characters of a charge card id."""
+    return str(code)[-4:] if code else None
+
+
 def _phase_current(block: Any) -> float | None:
     if isinstance(block, dict) and isinstance(block.get("current"), int | float):
         return float(block["current"])
@@ -165,6 +170,13 @@ class ChargerState:
         if self.transaction is None:
             return None
         return self.transaction.get("privateId")
+
+    @property
+    def token_suffix(self) -> str | None:
+        """Return the last 4 characters of the card that opened the session."""
+        if self.transaction is None:
+            return None
+        return _token_suffix(self.transaction.get("token"))
 
     @property
     def current_limit(self) -> float | None:
@@ -265,7 +277,7 @@ def finished_sessions(transactions: list[dict[str, Any]]) -> list[FinishedSessio
                 energy_kwh=round((meter_stop - meter_start) / 1000, 3),
                 meter_start_kwh=round(meter_start / 1000, 3),
                 meter_stop_kwh=round(meter_stop / 1000, 3),
-                token_suffix=str(code)[-4:] if code else None,
+                token_suffix=_token_suffix(code),
             )
         )
     sessions.sort(key=lambda s: s.stop)

@@ -36,6 +36,7 @@ def test_charging_state() -> None:
     assert state.car_connected and state.charging
     assert state.session_energy_kwh == 2.27
     assert state.session_start == datetime(2026, 11, 6, 18, 45, 4, 347000, UTC)
+    assert state.token_suffix == "EEFF"
     assert state.current_limit == 16.0
     assert state.max_current == 16.0
     assert state.backend_connected
@@ -47,6 +48,13 @@ def test_available_state() -> None:
     assert not state.car_connected and not state.charging
     assert state.session_energy_kwh is None
     assert state.session_start is None
+    assert state.token_suffix is None
+
+
+def test_session_without_card() -> None:
+    raw = status_payload("charging")
+    del raw["connectors"][0]["transaction"]["token"]
+    assert parse_status(raw).token_suffix is None
 
 
 def test_connected_but_not_charging() -> None:

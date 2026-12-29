@@ -89,6 +89,9 @@
       "session_start": {
         "name": "Start sessie"
       },
+      "charge_card": {
+        "name": "Laadpas"
+      },
       "energy_total": {
         "name": "Totale energie"
       },

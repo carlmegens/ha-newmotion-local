@@ -89,6 +89,9 @@
       "session_start": {
         "name": "Session start"
       },
+      "charge_card": {
+        "name": "Charge card"
+      },
       "energy_total": {
         "name": "Total energy"
       },

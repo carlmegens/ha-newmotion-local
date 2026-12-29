@@ -24,6 +24,7 @@ things like reimbursement of home charging costs keep working.
 | Active phases | 1 or 3 |
 | Session energy | kWh charged in the current session |
 | Session start | When the current session started |
+| Charge card | Last 4 characters of the card that started the current session |
 | Total energy | Lifetime meter reading of the charger; usable in the Energy dashboard |
 | Last session | kWh of the most recent finished session; start, stop, duration, meter readings and session ID as attributes |
 | Current limit | Current the charger offers right now (A per phase) |

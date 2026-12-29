@@ -47,6 +47,7 @@ async def test_charging(hass: HomeAssistant, charger) -> None:
     assert _state(hass, "sensor", "charging_current") == "5.11"
     assert _state(hass, "sensor", "active_phases") == "3"
     assert _state(hass, "sensor", "session_energy") == "2.27"
+    assert _state(hass, "sensor", "charge_card") == "EEFF"
     assert _state(hass, "sensor", "energy_total") == "34698.44"
     assert _state(hass, "sensor", "current_limit") == "16.0"
     assert _state(hass, "sensor", "session_start") == "2026-11-06T18:45:04+00:00"
@@ -82,6 +83,7 @@ async def test_session_progress_and_unplug(hass: HomeAssistant, charger) -> None
     assert _state(hass, "sensor", "status") == "available"
     assert _state(hass, "binary_sensor", "car_connected") == STATE_OFF
     assert _state(hass, "sensor", "session_energy") == "unknown"
+    assert _state(hass, "sensor", "charge_card") == "unknown"
     # The mock's finished-session list ends at the start reading, which is
     # lower than what we already saw: the total must not go backwards.
     assert _state(hass, "sensor", "energy_total") == "34701.17"
